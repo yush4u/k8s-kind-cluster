@@ -1,0 +1,22 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+# The 'nodes' list items should be indented 2 spaces
+nodes:
+  - role: control-plane
+    image: kindest/node:v1.35.0
+    # extraPortMappings should be at the same level as 'role' and 'image' (2 spaces inside the list item)
+    extraPortMappings:
+      - containerPort: 80
+        hostPort: 80
+        protocol: TCP
+      - containerPort: 443
+        hostPort: 443
+        protocol: TCP
+  - role: worker
+    image: kindest/node:v1.35.0
+  - role: worker
+    image: kindest/node:v1.35.0
+  - role: worker
+    image: kindest/node:v1.35.0
+# The optional 'name' should be at the top level, same as 'kind' and 'apiVersion'
+
